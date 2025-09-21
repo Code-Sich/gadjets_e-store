@@ -3,9 +3,9 @@ import { getProductById } from '@/lib/services/product.service';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ productId: string }> },
+  { params }: { params: { productId: string } },
 ) {
-  const { productId } = await params;
+  const { productId } = params;
 
   const productDetails = await getProductById(productId);
 

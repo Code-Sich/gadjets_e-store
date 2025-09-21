@@ -11,6 +11,7 @@ export type DescriptionItem = {
 
 export type ProductType = {
   id: string;
+  itemId?: string;
   category: string;
   namespaceId: string;
   name: string;

@@ -30,15 +30,42 @@ const ProductDetails = ({ initialProduct }: { initialProduct: Product }) => {
     async function fetchVariants() {
       // Динамічно визначаємо файл для категорії
       let file = '';
-      if (product.category === 'phones') file = 'phones.json';
-      else if (product.category === 'tablets') file = 'tablets.json';
-      else if (product.category === 'accessories') file = 'accessories.json';
+      if (product.category === 'phones') file = 'phones';
+      else if (product.category === 'tablets') file = 'tablets';
+      else if (product.category === 'accessories') file = 'accessories';
       if (!file) return setVariants([]);
+      // Отримуємо всі детальні варіанти
       const res = await fetch(`/api/${file}`);
-      const all = await res.json();
-      setVariants(
-        all.filter((p: Product) => p.namespaceId === product.namespaceId),
-      );
+      const all: Product[] = await res.json();
+      // Отримуємо products.json для itemId
+      const productsRes = await fetch('/api/products');
+      const allProducts: {
+        itemId: string;
+        category: string;
+        color: string;
+        capacity: string;
+        namespaceId: string;
+      }[] = await productsRes.json();
+      // Додаємо itemId до кожного варіанту
+      const enriched = all
+        .filter((p: Product) => p.namespaceId === product.namespaceId)
+        .map((variant: Product) => {
+          const match = allProducts.find(
+            (prod: {
+              itemId: string;
+              category: string;
+              color: string;
+              capacity: string;
+              namespaceId: string;
+            }) =>
+              prod.category === variant.category &&
+              prod.color === variant.color &&
+              prod.capacity === variant.capacity &&
+              prod.namespaceId === variant.namespaceId,
+          );
+          return { ...variant, itemId: match ? match.itemId : variant.id };
+        });
+      setVariants(enriched);
     }
     fetchVariants();
   }, [product.namespaceId, product.category]);

@@ -44,7 +44,7 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
       (v) => v.color === newColor && v.capacity === newCapacity,
     );
     if (found) {
-      router.push(`/products/${found.id}`);
+      router.push(`/products/${found.itemId || found.id}`);
     }
   };
 

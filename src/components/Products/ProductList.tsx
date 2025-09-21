@@ -76,7 +76,7 @@ const ProductList = ({ productlist, total }: ProductListProps) => {
         {/* класи рендерять по 2 товари на сторінку вихідно */}
 
         {currentItems.map((el) => (
-          <div key={el.id}>
+          <div key={el.itemId}>
             <ProductCart product={el} />
           </div>
         ))}
