@@ -1,18 +1,16 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-
+import Link from 'next/link';
 import AddToCartButton from '@/components/Products/AddToCartButton';
 import FavoriteButton from '@/components/Products/FavoriteButton';
-import { Product } from '@/types/product';
+import AddToCompareButton from '@/components/Products/AddToCompareButton';
 import OptionGroup from './ProductDetailsOptionGroup';
-import Link from 'next/link';
+import { Product } from '@/types/product';
 import { ProductType } from '@/types/CategoryType';
 
 interface Props {
   product: Product;
   variants: ProductType[];
-
   namespaceId: string;
   colorsAvailable: string[];
   capacityAvailable: string[];
@@ -45,24 +43,22 @@ const colorMap: { [key: string]: string } = {
 
 const ProductDetailsOrderOptions: React.FC<Props> = ({
   product,
-  capacityAvailable,
-  namespaceId,
+  variants,
   colorsAvailable,
+  capacityAvailable,
   priceDiscount,
   priceRegular,
-  variants,
+  namespaceId,
 }) => {
-  const router = useRouter();
-
   return (
     <div className="text-light-theme-text dark:text-dark-theme-text w-full py-8 px-4">
+      {/* Вибір кольору */}
       <div className="flex justify-between items-center mb-4">
         <p className="text-sm font-medium">Available colors</p>
         <span className="text-sm font-mono text-gray-500">
           ID: {namespaceId}
         </span>
       </div>
-
       <OptionGroup
         paramName="color"
         options={colorsAvailable}
@@ -76,7 +72,9 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
             scroll={false}
           >
             <button
-              className={`w-8 h-8 rounded-full p-0.5 transition-all border-2 shadow-md border-gray-300 dark:border-gray-800 cursor-pointer ${isActive ? '!border-black dark:!border-white' : ''}`}
+              className={`w-8 h-8 rounded-full p-0.5 transition-all border-2 shadow-md border-gray-300 dark:border-gray-800 cursor-pointer ${
+                isActive ? '!border-black dark:!border-white' : ''
+              }`}
             >
               <div
                 className={`w-full h-full rounded-full ${colorMap[color] || 'bg-gray-200'}`}
@@ -88,6 +86,7 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
 
       <hr className="border-gray-800 my-6" />
 
+      {/* Вибір пам'яті */}
       <p className="text-sm font-medium mb-3">Select capacity</p>
       <div className="grid grid-cols-4 gap-2 mb-6">
         <OptionGroup
@@ -103,7 +102,11 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
               scroll={false}
             >
               <button
-                className={`w-full flex items-center justify-center px-4 py-2 border rounded-md text-sm font-bold transition-colors cursor-pointer ${isActive ? 'dark:bg-white bg-light-theme-text text-white dark:text-dark-theme-bg border-light-theme-text' : 'border-light-theme-border-active text-gray-500 dark:hover:border-white dark:border-dark-theme-border-hover hover:border-dark-theme-bg'}`}
+                className={`w-full flex items-center justify-center px-4 py-2 border rounded-md text-sm font-bold transition-colors cursor-pointer ${
+                  isActive ?
+                    'dark:bg-white bg-light-theme-text text-white dark:text-dark-theme-bg border-light-theme-text'
+                  : 'border-light-theme-border-active text-gray-500 dark:hover:border-white dark:border-dark-theme-border-hover hover:border-dark-theme-bg'
+                }`}
               >
                 {capacity}
               </button>
@@ -114,6 +117,7 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
 
       <hr className="border-gray-800 my-6" />
 
+      {/* Ціни */}
       <div className="flex items-center gap-3 mb-6">
         <span className="text-4xl font-bold">${priceDiscount}</span>
         <span className="text-2xl text-gray-500 line-through">
@@ -121,9 +125,13 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
         </span>
       </div>
 
+      {/* Кнопки */}
       <div className="flex items-center gap-2 mt-4">
-        <div className="flex-grow w-full">
+        <div className="flex-grow w-full flex flex-row gap-10">
           <AddToCartButton product={product} />
+        </div>
+        <div className="w-full flex flex-row gap-10">
+          <AddToCompareButton product={product} />
         </div>
         <div className="pr-4">
           <FavoriteButton product={product} />

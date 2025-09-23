@@ -5,4 +5,5 @@ export enum CategoryName {
   Accessories = 'accessories',
   Favourites = 'favourites',
   Cart = 'cart',
+  Compare = 'compare',
 }

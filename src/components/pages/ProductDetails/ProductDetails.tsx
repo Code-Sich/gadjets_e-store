@@ -51,7 +51,6 @@ const ProductDetails = ({
     (spec): spec is { label: string; value: string } =>
       spec.value !== undefined,
   );
-
   return (
     <div className="flex flex-col sm:flex-row sm:flex-wrap dark:bg-dark-theme-bg ">
       <ProductDetailsHeroSectionHeader
