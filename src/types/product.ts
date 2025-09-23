@@ -1,11 +1,11 @@
-import { CategoryName } from './CategoryName';
+import { CategoryName } from '@/types/CategoryName';
 
 export const VALID_CATEGORIES = Object.values(CategoryName).slice(1, 4);
 
-type Category = (typeof VALID_CATEGORIES)[number];
+export type Category = (typeof VALID_CATEGORIES)[number];
 
 export interface Product {
-  id: number;
+  id: number | string;
   category: Category;
   itemId: string;
   name: string;
@@ -17,6 +17,12 @@ export interface Product {
   ram: string;
   year: number;
   image: string;
+
+  resolution?: string;
+  processor?: string;
+  camera?: string;
+  zoom?: string;
+  cell?: string[];
 }
 
 export function isProduct(item: unknown): item is Product {

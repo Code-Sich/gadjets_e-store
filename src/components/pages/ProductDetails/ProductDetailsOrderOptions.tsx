@@ -4,7 +4,7 @@ import Link from 'next/link';
 import AddToCartButton from '@/components/Products/AddToCartButton';
 import FavoriteButton from '@/components/Products/FavoriteButton';
 import AddToCompareButton from '@/components/Products/AddToCompareButton';
-import OptionGroup from './ProductDetailsOptionGroup';
+import OptionGroup from '@/components/pages/ProductDetails/ProductDetailsOptionGroup';
 import { Product } from '@/types/product';
 import { ProductType } from '@/types/CategoryType';
 

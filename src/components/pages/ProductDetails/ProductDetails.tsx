@@ -66,7 +66,7 @@ const ProductDetails = ({
       </div>
       <div className="w-full sm:w-1/2 sm:px-4">
         <ProductDetailsOrderOptions
-          product={productSummary}
+          product={product}
           namespaceId={product.namespaceId}
           colorsAvailable={product.colorsAvailable}
           capacityAvailable={product.capacityAvailable}

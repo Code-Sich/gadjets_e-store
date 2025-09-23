@@ -26,16 +26,18 @@ const compareSlice = createSlice({
       if (!exists) state.items.push(product);
     },
 
-    removeFromCompare: (state, action: PayloadAction<ProductType>) => {
-      const product = action.payload;
-
+    removeFromCompareByKey: (
+      state,
+      action: PayloadAction<{
+        id: string | number;
+        color: string;
+        capacity: string;
+      }>,
+    ) => {
+      const { id, color, capacity } = action.payload;
       state.items = state.items.filter(
         (i) =>
-          !(
-            i.id === product.id &&
-            i.color === product.color &&
-            i.capacity === product.capacity
-          ),
+          !(i.itemId === id && i.color === color && i.capacity === capacity),
       );
     },
 
@@ -51,7 +53,7 @@ const compareSlice = createSlice({
 
 export const {
   addToCompare,
-  removeFromCompare,
+  removeFromCompareByKey,
   clearCompare,
   clearCompareByCategory,
 } = compareSlice.actions;

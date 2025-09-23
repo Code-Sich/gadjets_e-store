@@ -13,15 +13,13 @@ import { CategoryName } from '@/types/CategoryName';
 const persistedReducers = combineReducers({
   favourites: favouritesReducer,
   cart: cartReducer,
-
-  // 👇 додаємо сюди compare, якщо хочеш зберігати його у localStorage
   compare: compareReducer,
 });
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: [CategoryName.Favourites, CategoryName.Cart, 'compare'],
+  whitelist: [CategoryName.Favourites, CategoryName.Cart, CategoryName.Compare],
 };
 
 const persistedReducer = persistReducer(persistConfig, persistedReducers);
