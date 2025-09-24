@@ -98,7 +98,10 @@ const ProductCart = ({
         hover:shadow-[0_3px_13px_0_rgba(23,32,49,0.4)]
       "
     >
-      {!isCompare && (
+      {/**
+       * TODO in future check and try to fix, maybe delete from ProductCart
+       */}
+      {/* {!isCompare && (
         <div className="relative ">
           <div
             className="absolute top-0 right-0 cursor-pointer z-10 hover:scale-[1.2]
@@ -111,7 +114,7 @@ const ProductCart = ({
             />
           </div>
         </div>
-      )}
+      )} */}
       {isCompare && (
         <div className="relative">
           <button

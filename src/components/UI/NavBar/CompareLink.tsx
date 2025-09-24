@@ -8,7 +8,6 @@ import ScaleWhite from '@/components/UI/icons/Scale(White).svg';
 import Link from 'next/link';
 import { CategoryName } from '@/types/CategoryName';
 import { RootState } from '@/lib/store';
-import classNames from 'classnames';
 
 // #endregion
 

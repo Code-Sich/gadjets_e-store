@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
   addToCompare,
   removeFromCompareByKey,
+  toggleCompare,
 } from '@/lib/features/compare/compareSlice';
 import { RootState } from '@/lib/store';
 import Image from 'next/image';
@@ -13,6 +14,7 @@ import ScaleGrey from '@/components/UI/icons/Scale(Grey).svg';
 import ScaleYellow from '@/components/UI/icons/Scale(Yellow).svg';
 import { ProductType } from '@/types/CategoryType';
 import { useGetProductByIdQuery } from '@/lib/features/api/apiSlice';
+import { toast } from 'sonner';
 
 interface AddToCompareButtonProps {
   product: ProductType;
@@ -36,27 +38,37 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
     ),
   );
   // @ts-expect-error TS2339: The “itemId” property does not exist in the “ProductType”
-
-  const { data: fullProduct } = useGetProductByIdQuery(product.itemId, {
-    skip: !isCart,
-  });
-  console.log('fullProduct', fullProduct);
+  // const { data: fullProduct } = useGetProductByIdQuery(product.itemId, {
+  //   skip: !isCart,
+  // });
 
   const handleToggle = () => {
+    dispatch(toggleCompare(product));
+
     if (existsInCompare) {
-      dispatch(
-        removeFromCompareByKey({
-          id: product.id,
-          color: product.color,
-          capacity: product.capacity,
-        }),
-      );
+      toast(`${product.name} removed from compare`);
     } else {
-      const productToAdd = isCart && fullProduct ? fullProduct : product;
-      dispatch(addToCompare(productToAdd));
+      toast(`${product.name} added to compare`);
     }
+
     onClick?.();
   };
+
+  // const handleToggle = () => {
+  //   if (existsInCompare) {
+  //     dispatch(
+  //       removeFromCompareByKey({
+  //         id: product.id,
+  //         color: product.color,
+  //         capacity: product.capacity,
+  //       }),
+  //     );
+  //   } else {
+  //     const productToAdd = isCart && fullProduct ? fullProduct : product;
+  //     dispatch(addToCompare(productToAdd));
+  //   }
+  //   onClick?.();
+  // };
 
   return (
     <>
@@ -77,14 +89,14 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
             width={30}
             height={30}
             alt={existsInCompare ? 'Remove from compare' : 'Add to compare'}
-            className="dark:hidden"
+            className="dark:hidden transition-all duration-500 hover:scale-[1.2]"
           />
           <Image
             src={existsInCompare ? ScaleYellow : ScaleGrey}
             width={30}
             height={30}
             alt={existsInCompare ? 'Remove from compare' : 'Add to compare'}
-            className="hidden dark:block"
+            className="hidden dark:block transition-all duration-500 hover:scale-[1.2]"
           />
         </button>
       : <button
