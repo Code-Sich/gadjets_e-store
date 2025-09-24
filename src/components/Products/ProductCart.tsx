@@ -62,7 +62,6 @@ const ProductCart = ({
         </span>
       </div>
     ));
-
   const compareSpecs =
     isCompare ?
       [
@@ -100,12 +99,17 @@ const ProductCart = ({
       "
     >
       {!isCompare && (
-        <div className="flex justify-end items-end opacity-0 group-hover:opacity-100 transition-opacity duration-500 cursor-pointer">
-          <AddToCompareButton
-            // @ts-expect-error TS2740: Type mismatch Product и ProductType
-            product={product}
-            isCart
-          />
+        <div className="relative ">
+          <div
+            className="absolute top-0 right-0 cursor-pointer z-10 hover:scale-[1.2]
+          opacity-0 group-hover:opacity-100 transition-all duration-500"
+          >
+            <AddToCompareButton
+              // @ts-expect-error TS2740: Type mismatch Product и ProductType
+              product={product}
+              isCart={true}
+            />
+          </div>
         </div>
       )}
       {isCompare && (

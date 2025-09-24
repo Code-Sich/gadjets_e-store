@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   addToCompare,
@@ -26,22 +26,21 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
   isCart,
 }) => {
   const dispatch = useDispatch();
-  const items = useSelector(
-    (state: RootState) => state.persisted.compare.items,
-  );
 
-  // Перевіряємо, чи товар вже в compare
-  const existsInCompare = items.some(
-    (i) =>
-      i.id === product.id &&
-      i.color === product.color &&
-      i.capacity === product.capacity,
+  const existsInCompare = useSelector((state: RootState) =>
+    state.persisted.compare.items.some(
+      (i) =>
+        i.id === product.id &&
+        i.color === product.color &&
+        i.capacity === product.capacity,
+    ),
   );
-
   // @ts-expect-error TS2339: The “itemId” property does not exist in the “ProductType”
+
   const { data: fullProduct } = useGetProductByIdQuery(product.itemId, {
-    skip: existsInCompare || !isCart,
+    skip: !isCart,
   });
+  console.log('fullProduct', fullProduct);
 
   const handleToggle = () => {
     if (existsInCompare) {
@@ -65,13 +64,13 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
         <button
           onClick={handleToggle}
           className="
-            bg-white dark:bg-gray-700
-            p-2.5 rounded-full
-            border border-light-theme-border-active dark:border-none
-            hover:border-light-theme-text hover:cursor-pointer
-            dark:hover:bg-dark-theme-border-hover dark:hover:border-dark-theme-border-color
-            flex items-center justify-center
-          "
+        bg-white dark:bg-gray-700
+        p-2.5 rounded-full
+        border border-light-theme-border-active dark:border-none
+        hover:border-light-theme-text hover:cursor-pointer
+        dark:hover:bg-dark-theme-border-hover dark:hover:border-dark-theme-border-color
+        flex items-center justify-center
+      "
         >
           <Image
             src={existsInCompare ? ScaleYellow : ScaleBlack}
