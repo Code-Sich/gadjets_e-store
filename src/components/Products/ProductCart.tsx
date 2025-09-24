@@ -13,6 +13,7 @@ import { RootState } from '@/lib/store';
 import CloseComponent from '@/components/UI/ShoppingCartIcons/CloseComponent';
 import { removeFromCompareByKey } from '@/lib/features/compare/compareSlice';
 import { CategoryName } from '@/types/CategoryName';
+import AddToCompareButton from './AddToCompareButton';
 
 interface ProductCartProps {
   product: Product;
@@ -91,31 +92,41 @@ const ProductCart = ({
       }}
       viewport={{ once: !disableOnce, amount: 0.3 }}
       className="
-        border border-light-theme-border-color
+        border border-light-theme-border-color group
         rounded-2xl
         dark:bg-item-bg dark:border-dark-theme-border-color
         transition-shadow duration-700
         hover:shadow-[0_3px_13px_0_rgba(23,32,49,0.4)]
       "
     >
+      {!isCompare && (
+        <div className="flex justify-end items-end opacity-0 group-hover:opacity-100 transition-opacity duration-500 cursor-pointer">
+          <AddToCompareButton
+            // @ts-expect-error TS2740: Type mismatch Product и ProductType
+            product={product}
+            isCart
+          />
+        </div>
+      )}
       {isCompare && (
         <div className="relative">
           <button
-            onClick={() =>
+            onClick={() => {
               dispatch(
                 removeFromCompareByKey({
-                  id: product.itemId,
+                  id: product.id,
                   color: product.color,
                   capacity: product.capacity,
                 }),
-              )
-            }
+              );
+            }}
             className="absolute top-3 right-3 cursor-pointer z-10 transition-transform duration-300 hover:scale-[1.4]"
           >
             <CloseComponent />
           </button>
         </div>
       )}
+
       <div className="p-8">
         <Link
           href={`/products/${product.itemId}`}

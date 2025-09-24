@@ -22,7 +22,7 @@ export interface Product {
   processor?: string;
   camera?: string;
   zoom?: string;
-  cell?: string[];
+  cell?: string[] | string;
 }
 
 export function isProduct(item: unknown): item is Product {

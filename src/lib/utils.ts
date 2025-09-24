@@ -11,9 +11,10 @@ export function cn(...inputs: ClassValue[]) {
 export function mapProductTypeToProduct(product: ProductType): Product {
   return {
     id: product.id,
-    itemId: product.itemId,
+    itemId: product.id,
     category: product.category,
     name: product.name || 'Без назви',
+    // @ts-expect-error TS2332: The type “string | undefined” cannot be assigned to the type “string”.
     image: Array.isArray(product.images) ? product.images[0] : product.image,
     price: product.priceDiscount ?? 0,
     fullPrice: product.priceRegular ?? 0,
@@ -21,7 +22,6 @@ export function mapProductTypeToProduct(product: ProductType): Product {
     capacity: product.capacity ?? '—',
     ram: product.ram ?? '—',
     color: product.color ?? '—',
-    year: product.year ?? 2023,
 
     processor: product.processor ?? '—',
     resolution: product.resolution ?? '—',

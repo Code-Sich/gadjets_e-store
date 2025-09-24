@@ -32,11 +32,11 @@ const ComparePage = () => {
   const [selectedCategory, setSelectedCategory] = useState<CategoryName | ''>(
     '',
   );
+
   const dispatch = useDispatch();
 
   useEffect(() => setMounted(true), []);
 
-  // Групуємо товари по категоріях
   const itemsByCategory = useMemo(() => {
     return compareItems.reduce<Record<CategoryName, ProductType[]>>(
       (acc, item) => {
@@ -48,12 +48,10 @@ const ComparePage = () => {
     );
   }, [compareItems]);
 
-  // Список доступних категорій з товарами
   const availableCategories = Object.keys(itemsByCategory).filter(
     (cat) => itemsByCategory[cat as CategoryName].length > 0,
   ) as CategoryName[];
 
-  // Автоматичний вибір категорії при зміні товарів
   useEffect(() => {
     if (!selectedCategory && availableCategories.length > 0) {
       setSelectedCategory(availableCategories[0]);
@@ -62,7 +60,6 @@ const ComparePage = () => {
       (!itemsByCategory[selectedCategory] ||
         itemsByCategory[selectedCategory].length === 0)
     ) {
-      // Якщо поточна категорія порожня, беремо наступну доступну
       setSelectedCategory(availableCategories[0] || '');
     }
   }, [selectedCategory, itemsByCategory, availableCategories]);

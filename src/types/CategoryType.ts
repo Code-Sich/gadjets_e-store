@@ -31,6 +31,7 @@ export type ProductType = {
   camera?: string;
   zoom?: string;
   cell: string[];
+  image?: string;
 };
 
 export type ProductData = {

@@ -120,7 +120,7 @@ export default function CompareSlider({ title, products }: CompareSliderProps) {
               key={`${product.itemId}-${product.color}-${product.capacity}`}
             >
               <ProductCart
-                product={{ ...product }}
+                product={product}
                 isCompare
               />
             </SwiperSlide>

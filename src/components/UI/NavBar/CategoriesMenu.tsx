@@ -24,7 +24,7 @@ const CategoriesMenu: React.FC<Props> = ({ direction = 'row', onClose }) => {
             pathname === `/${category}` ||
             (category === CategoryName.Home && pathname === '/')
           ) ?
-            'after:absolute after:left-0 after:right-0 after:h-[3px] after:bg-light-theme-text-hover after:bottom-0 after:scale-x-100'
+            'after:absolute  after:left-0 after:right-0 after:h-[3px] after:bg-light-theme-text-hover after:bottom-0 after:scale-x-100'
           : '';
 
         return (

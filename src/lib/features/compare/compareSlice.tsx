@@ -34,10 +34,12 @@ const compareSlice = createSlice({
         capacity: string;
       }>,
     ) => {
+      console.log('removeFromCompareByKey called with', action.payload);
+      console.log('current items before', state.items);
+
       const { id, color, capacity } = action.payload;
       state.items = state.items.filter(
-        (i) =>
-          !(i.itemId === id && i.color === color && i.capacity === capacity),
+        (i) => !(i.id === id && i.color === color && i.capacity === capacity),
       );
     },
 

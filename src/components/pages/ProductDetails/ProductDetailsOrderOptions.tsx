@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import AddToCartButton from '@/components/Products/AddToCartButton';
 import FavoriteButton from '@/components/Products/FavoriteButton';
-import AddToCompareButton from '@/components/Products/AddToCompareButton';
 import OptionGroup from '@/components/pages/ProductDetails/ProductDetailsOptionGroup';
 import { Product } from '@/types/product';
 import { ProductType } from '@/types/CategoryType';
+import AddToCompareButton from '@/components/Products/AddToCompareButton';
 
 interface Props {
   product: Product;
@@ -62,6 +62,7 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
       <OptionGroup
         paramName="color"
         options={colorsAvailable}
+        // @ts-expect-error TS2740: Type mismatch Product и ProductType
         product={product}
         variants={variants}
       >
@@ -92,6 +93,7 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
         <OptionGroup
           paramName="capacity"
           options={capacityAvailable}
+          // @ts-expect-error TS2740: Type mismatch Product и ProductType
           product={product}
           variants={variants}
         >
@@ -130,10 +132,14 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
         <div className="flex-grow w-full flex flex-row gap-10">
           <AddToCartButton product={product} />
         </div>
-        <div className="w-full flex flex-row gap-10">
-          <AddToCompareButton product={product} />
+
+        <div className="flex justify-end items-end opacity-100 group-hover:opacity-100 transition-opacity duration-500 cursor-pointer">
+          <AddToCompareButton
+            // @ts-expect-error TS2740: Type mismatch Product и ProductType
+            product={product}
+          />
         </div>
-        <div className="pr-4">
+        <div className="pl-4">
           <FavoriteButton product={product} />
         </div>
       </div>
