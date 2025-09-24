@@ -34,53 +34,57 @@ export default function CompareSlider({ title, products }: CompareSliderProps) {
           {title}
         </motion.h2>
         <div className="flex flex-row gap-6">
-          <button
-            ref={prevRef}
-            className={`group p-2 flex justify-center items-center border border-light-theme-border-active
+          {products.length > 4 && (
+            <>
+              <button
+                ref={prevRef}
+                className={`group p-2 flex justify-center items-center border border-light-theme-border-active
             dark:border-product-add-btn-selected dark:bg-product-add-btn-selected dark:hover:border-text-gray
-            dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text transition
+            dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text 
             ${isBeginning ? 'cursor-not-allowed opacity-20' : 'cursor-pointer '}`}
-            disabled={isBeginning}
-          >
-            <svg
-              className="h-5 w-5 text-light-theme-text dark:text-dark-theme-text"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
-              fill="none"
-            >
-              <path
-                d="M10.0002 11.9999L6 7.99971L10.0025 3.99719"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+                disabled={isBeginning}
+              >
+                <svg
+                  className="h-5 w-5 text-light-theme-text dark:text-dark-theme-text"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M10.0002 11.9999L6 7.99971L10.0025 3.99719"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
 
-          <button
-            ref={nextRef}
-            className={`group p-2 flex justify-center items-center border border-light-theme-border-active
+              <button
+                ref={nextRef}
+                className={`group p-2 flex justify-center items-center border border-light-theme-border-active
             dark:border-product-add-btn-selected dark:bg-product-add-btn-selected dark:hover:border-text-gray
-            dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text transition cursor-pointer
+            dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text 
               ${isEnd ? 'cursor-not-allowed opacity-20' : 'cursor-pointer '}`}
-            disabled={isEnd}
-          >
-            <svg
-              className="h-5 w-5 text-light-theme-text dark:text-dark-theme-text"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
-              fill="none"
-            >
-              <path
-                d="M5.99984 4.00012L10 8.00029L5.99748 12.0028"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+                disabled={isEnd}
+              >
+                <svg
+                  className="h-5 w-5 text-light-theme-text dark:text-dark-theme-text"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M5.99984 4.00012L10 8.00029L5.99748 12.0028"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </>
+          )}
         </div>
       </div>
 

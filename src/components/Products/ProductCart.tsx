@@ -11,7 +11,10 @@ import { toast } from 'sonner';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
 import CloseComponent from '@/components/UI/ShoppingCartIcons/CloseComponent';
-import { removeFromCompareByKey } from '@/lib/features/compare/compareSlice';
+import {
+  removeFromCompareByKey,
+  toggleCompare,
+} from '@/lib/features/compare/compareSlice';
 import { CategoryName } from '@/types/CategoryName';
 import AddToCompareButton from './AddToCompareButton';
 
@@ -79,7 +82,14 @@ const ProductCart = ({
         { label: 'Capacity', value: product.capacity ?? '—' },
         { label: 'RAM', value: product.ram ?? '—' },
       ];
-
+  const existsInCompare = useSelector((state: RootState) =>
+    state.persisted.compare.items.some(
+      (i) =>
+        i.id === product.id &&
+        i.color === product.color &&
+        i.capacity === product.capacity,
+    ),
+  );
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -108,7 +118,7 @@ const ProductCart = ({
           opacity-0 group-hover:opacity-100 transition-all duration-500"
           >
             <AddToCompareButton
-              // @ts-expect-error TS2740: Type mismatch Product и ProductType
+              // @ts-expect-error TS2740: Type mismatch Product & ProductType
               product={product}
               isCart={true}
             />
@@ -119,13 +129,14 @@ const ProductCart = ({
         <div className="relative">
           <button
             onClick={() => {
-              dispatch(
-                removeFromCompareByKey({
-                  id: product.id,
-                  color: product.color,
-                  capacity: product.capacity,
-                }),
-              );
+              // @ts-expect-error TS2345: Type mismatch Product & ProductType
+              dispatch(toggleCompare(product));
+
+              if (existsInCompare) {
+                toast(`${product.name} removed from compare`);
+              } else {
+                toast(`${product.name} added to compare`);
+              }
             }}
             className="absolute top-3 right-3 cursor-pointer z-10 transition-transform duration-300 hover:scale-[1.4]"
           >

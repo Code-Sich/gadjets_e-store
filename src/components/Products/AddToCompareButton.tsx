@@ -89,14 +89,14 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
             width={30}
             height={30}
             alt={existsInCompare ? 'Remove from compare' : 'Add to compare'}
-            className="dark:hidden transition-all duration-500 hover:scale-[1.2]"
+            className="dark:hidden transition-all duration-300 hover:scale-[1.2]"
           />
           <Image
             src={existsInCompare ? ScaleYellow : ScaleGrey}
             width={30}
             height={30}
             alt={existsInCompare ? 'Remove from compare' : 'Add to compare'}
-            className="hidden dark:block transition-all duration-500 hover:scale-[1.2]"
+            className="hidden dark:block transition-all duration-300 hover:scale-[1.2]"
           />
         </button>
       : <button

@@ -15,13 +15,11 @@ const CloseComponent: React.FC<Props> = ({ placement = 'default' }) => {
 
   return (
     <>
-      {/* black close */}
       <Image
         src={blackGrey}
         alt="close"
         className="dark:hidden"
       />
-      {/* white close */}
       <Image
         src={whiteGrey}
         alt="close"
