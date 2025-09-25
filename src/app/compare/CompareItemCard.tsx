@@ -6,24 +6,27 @@ import { ProductType } from '@/types/CategoryType';
 import CloseComponent from '@/components/UI/ShoppingCartIcons/CloseComponent';
 import { toast } from 'sonner';
 import { removeFromCompareByKey } from '@/lib/features/compare/compareSlice';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import AddOrNavToCartButton from '@/components/UI/AddOrNavToCartButton';
 import FavoriteButton from '@/components/Products/FavoriteButton';
-import { RootState } from '@react-three/fiber';
 import { mapDetailsToSummary } from '@/lib/mappers';
 
 interface CompareItemCardProps {
   product: ProductType;
   index?: number;
   disableOnce?: boolean;
+  showSpecs?: boolean;
+  differingSpecs?: ProductType[];
 }
 
 const CompareItemCard: React.FC<CompareItemCardProps> = ({
   product,
   index = 0,
   disableOnce = false,
+  showSpecs,
+  differingSpecs,
 }) => {
   const imgSrc = `/${product.images?.[0] || 'placeholder.png'}`;
 
@@ -32,8 +35,6 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
   const specList = [
     { key: 'capacity', label: 'Capacity' },
     { key: 'capacityAvailable', label: 'Capacity Available' },
-    { key: 'color', label: 'Color' },
-    // { key: 'colorAvailable', label: 'Color Available' },
     { key: 'screen', label: 'Screen' },
     { key: 'resolution', label: 'Resolution' },
     { key: 'processor', label: 'Processor' },
@@ -54,7 +55,23 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
     toast(`${product.name} removed from compare`);
   };
 
-  console.log(product);
+  const differingKeys = React.useMemo(() => {
+    if (!differingSpecs || differingSpecs.length < 2) return [];
+
+    return specList
+      .map((s) => s.key)
+      .filter((key) => {
+        const values = differingSpecs.map(
+          (item) => item[key as keyof ProductType],
+        );
+        return new Set(values.map(String)).size > 1;
+      });
+  }, [differingSpecs]);
+
+  const specsToShow =
+    showSpecs ? specList : (
+      specList.filter((s) => differingKeys.includes(s.key))
+    );
 
   return (
     <motion.div
@@ -115,7 +132,7 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
         <div className="border-b border-zinc-700 mt-2"></div>
       </div>
       <div className="grid grid-cols-1 text-sm">
-        {specList.map((spec) => {
+        {specsToShow.map((spec) => {
           const raw = product[spec.key];
           const value =
             Array.isArray(raw) ? raw.join(' | ')

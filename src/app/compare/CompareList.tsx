@@ -14,9 +14,15 @@ import { RootState } from '@/lib/store';
 
 interface CompareSliderProps {
   title?: string;
+  showSpecs: boolean;
+  differingSpecs?: ProductType[];
 }
 
-export default function CompareList({ title }: CompareSliderProps) {
+export default function CompareList({
+  title,
+  showSpecs,
+  differingSpecs,
+}: CompareSliderProps) {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
@@ -160,6 +166,8 @@ export default function CompareList({ title }: CompareSliderProps) {
               <CompareItemCard
                 product={product}
                 index={idx}
+                showSpecs={showSpecs}
+                differingSpecs={filteredItems}
               />
             </SwiperSlide>
           ))}

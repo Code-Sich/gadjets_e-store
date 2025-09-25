@@ -100,7 +100,7 @@ const CategorySortSelectors: React.FC<Props> = ({
                 </option>
               ))}
             </select>
-            <SelectArrow />
+            <SelectArrow isCategory />
           </div>
         </div>
 
@@ -136,7 +136,6 @@ const CategorySortSelectors: React.FC<Props> = ({
                   </option>
                 ))}
             </select>
-            <SelectArrow />
           </div>
         </div>
       </div>

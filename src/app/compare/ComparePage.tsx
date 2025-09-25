@@ -21,10 +21,10 @@ const categoryLabels: Partial<Record<CategoryName, string>> = {
 };
 
 const ComparePage = () => {
+  const [showSpecs, setShowSpecs] = useState(true);
   const compareItems = useSelector(
     (state: RootState) => state.persisted.compare.items,
   );
-  console.log('Compare Items:', compareItems);
 
   const [mounted, setMounted] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<CategoryName | ''>(
@@ -83,6 +83,7 @@ const ComparePage = () => {
       </div>
     );
   }
+
   return (
     <div className="pt-6 px-4 sm:px-8 ">
       <CategoryHeader
@@ -93,7 +94,7 @@ const ComparePage = () => {
       {hasProducts && (
         <>
           {/* Вибір категорії */}
-          <div className="flex justify-between ">
+          <div className="flex items-center mb-2 sm:mb-6 justify-between ">
             <div className="relative w-34 sm:w-47 lg:w-44 mt-4">
               <label className="block py-2 font-[700] text-[12px] text-light-theme-text-menu dark:text-text-gray">
                 Choose category
@@ -104,12 +105,12 @@ const ComparePage = () => {
                   setSelectedCategory(e.target.value as CategoryName)
                 }
                 className="w-full appearance-none bg-light-theme-bg-dark
-                  dark:bg-dark-theme-btn-selected px-4 py-2 pr-10
-                  font-[600] text-[14px] leading-[21px]
-                  text-light-theme-text dark:text-text-light border
-                  border-light-theme-border-active
-                  focus:outline-none focus:ring-0 
-                  dark:border-dark-theme-btn-selected cursor-pointer"
+                dark:bg-dark-theme-btn-selected px-4 py-2 pr-10
+                font-[600] text-[14px] leading-[21px]
+                text-light-theme-text dark:text-text-light border
+                border-light-theme-border-active
+                focus:outline-none focus:ring-2 focus:ring-light-theme-border-active
+                dark:border-dark-theme-btn-selected"
               >
                 {availableCategories.map((category) => (
                   <option
@@ -120,50 +121,53 @@ const ComparePage = () => {
                   </option>
                 ))}
               </select>
-              <div className="py-3">
-                <SelectArrow />
-              </div>
+              <SelectArrow isCompare />
             </div>
-            <div className="flex sm:gap-4 flex-col sm:flex-row gap-2 pt-9 sm:justify-center sm:items-center sm:pt-9">
-              <button
-                onClick={() => dispatch(clearCompare())}
-                className="p-1 flex justify-center items-center
-            bg-light-theme-btn-product-bg text-white
-            dark:bg-product-add-btn dark:text-text-light
-            text-sm leading-[21px]
-            rounded-[6px]
-            transition-transform duration-500
-            hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)]
-            hover:cursor-pointer
-            dark:hover:bg-dark-theme-btn-hover
-            hover:scale-110
-"
-              >
-                Clear all
-              </button>
 
-              <button
-                onClick={() => {
-                  dispatch(clearCompareByCategory(selectedCategory));
-                }}
-                className="p-1 flex justify-center items-center
-            bg-light-theme-btn-product-bg text-white
-            dark:bg-product-add-btn dark:text-text-light
-            text-sm leading-[21px]
-            rounded-[6px]
-            transition-transform duration-500
-            hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)]
-            hover:cursor-pointer
-            dark:hover:bg-dark-theme-btn-hover
-            hover:scale-110
-"
-              >
-                Clear category
-              </button>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 sm:gap-4 mt-12">
+              {[
+                {
+                  label: 'Show All',
+                  value: true,
+                  onClick: () => setShowSpecs(true),
+                  isToggle: true,
+                },
+                {
+                  label: 'Show Differences',
+                  value: false,
+                  onClick: () => setShowSpecs(false),
+                  isToggle: true,
+                },
+                { label: 'Clear all', onClick: () => dispatch(clearCompare()) },
+                {
+                  label: 'Clear category',
+                  onClick: () =>
+                    dispatch(clearCompareByCategory(selectedCategory)),
+                },
+              ].map((btn) => (
+                <button
+                  key={btn.label}
+                  onClick={btn.onClick}
+                  className={`flex justify-center items-center w-20 h-10 text-sm leading-[21px] rounded-[6px]
+        transition-transform duration-500 hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)] hover:cursor-pointer hover:scale-110
+        ${
+          btn.isToggle ?
+            showSpecs === btn.value ?
+              'bg-light-theme-btn-product-bg text-white dark:bg-product-add-btn dark:text-text-light'
+            : 'border border-light-theme-border-active dark:border-product-add-btn-selected text-light-theme-text dark:text-text-light'
+          : 'bg-light-theme-btn-product-bg text-white dark:bg-product-add-btn dark:text-text-light'
+        }`}
+                >
+                  {btn.label}
+                </button>
+              ))}
             </div>
           </div>
-          {/* Слайдер порівняння */}
-          <CompareList title={selectedCategory} />
+          <CompareList
+            title={selectedCategory}
+            showSpecs={showSpecs}
+            differingSpecs={productTypes}
+          />
         </>
       )}
     </div>
