@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { motion } from 'framer-motion';
@@ -21,6 +21,7 @@ export default function CompareList({ title }: CompareSliderProps) {
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(0);
 
   const compareItems = useSelector(
     (state: RootState) => state.persisted.compare.items,
@@ -31,9 +32,28 @@ export default function CompareList({ title }: CompareSliderProps) {
       compareItems.filter((item: ProductType) => item.category === title)
     : compareItems;
 
+  useEffect(() => {
+    setWindowWidth(window.innerWidth);
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const getSlidesPerView = (width: number) => {
+    if (width >= 1200) return 4;
+    if (width >= 990) return 3;
+    if (width >= 640) return 2;
+    return 1;
+  };
+
+  const shouldShowNavButtons =
+    filteredItems.length > getSlidesPerView(windowWidth);
+
   if (filteredItems.length === 0) return null;
+
   const normalizeTitle =
     title!.slice(0, 1).toUpperCase() + title!.slice(1).toLowerCase();
+
   return (
     <div className="w-full relative pb-10 sm:pb-12 lg:pb-16">
       <div className="flex flex-row justify-between pr-7 pb-4 text-light-theme-text dark:text-dark-theme-text gap-10">
@@ -46,15 +66,16 @@ export default function CompareList({ title }: CompareSliderProps) {
         >
           {normalizeTitle}
         </motion.h2>
+
         <div className="flex flex-row gap-6">
-          {filteredItems.length > 4 && (
+          {shouldShowNavButtons && (
             <>
               <button
                 ref={prevRef}
                 className={`group p-2 flex justify-center items-center border border-light-theme-border-active
-            dark:border-product-add-btn-selected dark:bg-product-add-btn-selected dark:hover:border-text-gray
-            dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text 
-            ${isBeginning ? 'cursor-not-allowed opacity-20' : 'cursor-pointer '}`}
+                  dark:border-product-add-btn-selected dark:bg-product-add-btn-selected dark:hover:border-text-gray
+                  dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text 
+                  ${isBeginning ? 'cursor-not-allowed opacity-20' : 'cursor-pointer '}`}
                 disabled={isBeginning}
               >
                 <svg
@@ -76,9 +97,9 @@ export default function CompareList({ title }: CompareSliderProps) {
               <button
                 ref={nextRef}
                 className={`group p-2 flex justify-center items-center border border-light-theme-border-active
-            dark:border-product-add-btn-selected dark:bg-product-add-btn-selected dark:hover:border-text-gray
-            dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text 
-              ${isEnd ? 'cursor-not-allowed opacity-20' : 'cursor-pointer '}`}
+                  dark:border-product-add-btn-selected dark:bg-product-add-btn-selected dark:hover:border-text-gray
+                  dark:hover:bg-dark-theme-border-hover w-8 h-8 rounded-full hover:border-light-theme-text 
+                  ${isEnd ? 'cursor-not-allowed opacity-20' : 'cursor-pointer '}`}
                 disabled={isEnd}
               >
                 <svg
@@ -100,7 +121,8 @@ export default function CompareList({ title }: CompareSliderProps) {
           )}
         </div>
       </div>
-      <div className="w-full ">
+
+      <div className="w-full">
         <Swiper
           modules={[Navigation]}
           spaceBetween={30}
@@ -125,10 +147,9 @@ export default function CompareList({ title }: CompareSliderProps) {
           }}
           breakpoints={{
             0: { slidesPerView: 1 },
-            500: { slidesPerView: 2 },
             640: { slidesPerView: 2 },
             990: { slidesPerView: 3 },
-            1100: { slidesPerView: 4 },
+            1200: { slidesPerView: 4 },
           }}
           className="multiple-slide-carousel"
         >

@@ -124,7 +124,7 @@ const ComparePage = () => {
                 <SelectArrow />
               </div>
             </div>
-            <div className="flex gap-4 justify-center items-center pt-9">
+            <div className="flex sm:gap-4 flex-col sm:flex-row gap-2 pt-9 sm:justify-center sm:items-center sm:pt-9">
               <button
                 onClick={() => dispatch(clearCompare())}
                 className="p-1 flex justify-center items-center

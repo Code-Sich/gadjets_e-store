@@ -6,9 +6,13 @@ import { ProductType } from '@/types/CategoryType';
 import CloseComponent from '@/components/UI/ShoppingCartIcons/CloseComponent';
 import { toast } from 'sonner';
 import { removeFromCompareByKey } from '@/lib/features/compare/compareSlice';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import AddOrNavToCartButton from '@/components/UI/AddOrNavToCartButton';
+import FavoriteButton from '@/components/Products/FavoriteButton';
+import { RootState } from '@react-three/fiber';
+import { mapDetailsToSummary } from '@/lib/mappers';
 
 interface CompareItemCardProps {
   product: ProductType;
@@ -49,6 +53,9 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
     );
     toast(`${product.name} removed from compare`);
   };
+
+  console.log(product);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -88,7 +95,6 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
           className="transition-transform duration-600 ease-in-out hover:scale-110"
         />
       </Link>
-
       <h3 className="h-[42px] px-5 font-semibold text-[14px] leading-[21px] text-light-theme-text dark:text-text-light pt-[24px]">
         <Link
           href={`/products/${product.id}`}
@@ -97,7 +103,6 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
           {product.name}
         </Link>
       </h3>
-
       <div className="my-2 pt-[21px] px-5">
         <div className="flex gap-[8px]">
           <p className="font-extrabold text-[22px] leading-snug text-light-theme-text dark:text-text-light">
@@ -131,6 +136,11 @@ const CompareItemCard: React.FC<CompareItemCardProps> = ({
             </div>
           );
         })}
+      </div>
+      <div className="flex items-center justify-center gap-4 my-4 mx-5">
+        <AddOrNavToCartButton product={mapDetailsToSummary(product)} />
+
+        <FavoriteButton product={mapDetailsToSummary(product)} />
       </div>
     </motion.div>
   );

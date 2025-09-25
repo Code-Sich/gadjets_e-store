@@ -37,10 +37,6 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
     ),
   );
 
-  const { data: fullProduct } = useGetProductByIdQuery(product.itemId, {
-    skip: !isCart,
-  });
-
   const handleToggle = () => {
     if (existsInCompare) {
       dispatch(
@@ -67,13 +63,13 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
       className={
         !isCart ?
           'bg-white dark:bg-gray-700 p-2.5 rounded-full border border-light-theme-border-active dark:border-none hover:border-light-theme-text hover:cursor-pointer dark:hover:bg-dark-theme-border-hover dark:hover:border-dark-theme-border-color flex items-center justify-center'
-        : 'p-2 rounded transition flex items-center justify-center hover:scale-110 cursor-pointer'
+        : '  transition-all hover:scale-110 cursor-pointer'
       }
     >
       <Image
         src={Icon}
-        width={30}
-        height={30}
+        width={isCart ? 25 : 30}
+        height={isCart ? 25 : 30}
         alt={existsInCompare ? 'Remove from compare' : 'Add to compare'}
         className={
           !isCart ?
@@ -83,8 +79,8 @@ const AddToCompareButton: React.FC<AddToCompareButtonProps> = ({
       />
       <Image
         src={IconDark}
-        width={30}
-        height={30}
+        width={isCart ? 25 : 30}
+        height={isCart ? 25 : 30}
         alt={existsInCompare ? 'Remove from compare' : 'Add to compare'}
         className={
           !isCart ?

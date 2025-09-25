@@ -1,15 +1,15 @@
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Product } from '@/types/product';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 import FavoriteButton from '@/components/Products/FavoriteButton';
-import AddToCartButton from '@/components/Products/AddToCartButton';
 
-import { toast } from 'sonner';
-import { useSelector } from 'react-redux';
-import { RootState } from '@/lib/store';
+import AddOrNavToCartButton from '../UI/AddOrNavToCartButton';
+import AddToCompareButton from './AddToCompareButton';
+import { useGetProductByIdQuery } from '@/lib/features/api/apiSlice';
+import { mapDetailsToSummary } from '@/lib/mappers';
 
 interface ProductCartProps {
   product: Product;
@@ -22,18 +22,9 @@ const ProductCart = ({
   index = 0,
   disableOnce = false,
 }: ProductCartProps) => {
-  const [isClient, setIsClient] = useState(false);
   const imgSrc = `/${product.image}`;
 
-  const isInCart = useSelector((state: RootState) =>
-    state.persisted.cart.items.some(
-      (item) => item.productId === product.itemId,
-    ),
-  );
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+  const { data: productDetails } = useGetProductByIdQuery(product.itemId);
 
   return (
     <motion.div
@@ -44,8 +35,8 @@ const ProductCart = ({
         ease: [0.42, 0, 0.58, 1],
         delay: index < 4 ? index * 0.15 : 0,
       }}
-      viewport={{ once: !disableOnce, amount: 0.3 }}
-      className="
+      viewport={{ once: !disableOnce, amount: 0.1 }}
+      className="group
         border border-light-theme-border-color
         rounded-2xl
         dark:bg-item-bg dark:border-dark-theme-border-color
@@ -53,7 +44,15 @@ const ProductCart = ({
         hover:shadow-[0_3px_13px_0_rgba(23,32,49,0.4)]
       "
     >
-      <div className="p-8">
+      <div className="p-8 relative">
+        {productDetails && (
+          <div className="flex justify-end absolute top-2 right-4 opacity-0 group-hover:opacity-100 transition-all duration-400 ">
+            <AddToCompareButton
+              product={productDetails}
+              isCart
+            />
+          </div>
+        )}
         <Link
           href={`/products/${product.itemId}`}
           className="
@@ -63,11 +62,11 @@ const ProductCart = ({
         >
           <Image
             src={imgSrc}
-            style={{ objectFit: 'contain' }}
             width={208}
             height={196}
             alt={product.name}
-            className="transition-transform duration-600 ease-in-out hover:scale-110"
+            sizes="(max-width: 640px) 130px, 196px"
+            className="transition-transform duration-600 ease-in-out hover:scale-110 object-contain"
           />
         </Link>
 
@@ -120,29 +119,7 @@ const ProductCart = ({
         </div>
 
         <div className="flex items-center gap-2 mt-4">
-          {isClient && isInCart ?
-            <Link
-              href="/cart"
-              className="
-                h-[35px] w-[80%] flex justify-center items-center
-              bg-white text-[#333] border border-light-theme-border-color hover:border-light-theme-border-active
-              dark:bg-gray-700 dark:text-text-light dark:border-none
-                text-sm leading-[21px]
-                rounded-[8px]
-                transition-transform duration-500
-                hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)]
-                hover:cursor-pointer
-              dark:hover:bg-dark-theme-border-hover
-                hover:scale-105
-              "
-            >
-              Already in cart
-            </Link>
-          : <AddToCartButton
-              product={product}
-              onClick={() => toast.success(`${product.name} add to cart!`)}
-            />
-          }
+          <AddOrNavToCartButton product={product} />
           <FavoriteButton product={product} />
         </div>
       </div>
