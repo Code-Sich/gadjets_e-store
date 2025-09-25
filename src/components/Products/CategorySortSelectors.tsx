@@ -136,6 +136,7 @@ const CategorySortSelectors: React.FC<Props> = ({
                   </option>
                 ))}
             </select>
+            <SelectArrow isCategory />
           </div>
         </div>
       </div>

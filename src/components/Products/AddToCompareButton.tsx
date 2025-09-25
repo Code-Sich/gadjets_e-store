@@ -11,7 +11,6 @@ import Image from 'next/image';
 import ScaleBlack from '@/components/UI/icons/Scale(Black).svg';
 import ScaleGrey from '@/components/UI/icons/Scale(Grey).svg';
 import ScaleYellow from '@/components/UI/icons/Scale(Yellow).svg';
-import { useGetProductByIdQuery } from '@/lib/features/api/apiSlice';
 import { toast } from 'sonner';
 import { ProductType } from '@/types/CategoryType';
 

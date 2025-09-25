@@ -15,14 +15,9 @@ import { RootState } from '@/lib/store';
 interface CompareSliderProps {
   title?: string;
   showSpecs: boolean;
-  differingSpecs?: ProductType[];
 }
 
-export default function CompareList({
-  title,
-  showSpecs,
-  differingSpecs,
-}: CompareSliderProps) {
+export default function CompareList({ title, showSpecs }: CompareSliderProps) {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);

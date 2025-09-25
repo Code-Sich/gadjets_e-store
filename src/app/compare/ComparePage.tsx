@@ -166,7 +166,6 @@ const ComparePage = () => {
           <CompareList
             title={selectedCategory}
             showSpecs={showSpecs}
-            differingSpecs={productTypes}
           />
         </>
       )}

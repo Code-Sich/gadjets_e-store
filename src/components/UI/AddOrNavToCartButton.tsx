@@ -18,7 +18,6 @@ export default function AddOrNavToCartButton({ product }: Props) {
       (item) => item.productId === product.itemId,
     ),
   );
-  console.log(product.itemId);
 
   useEffect(() => {
     setIsClient(true);

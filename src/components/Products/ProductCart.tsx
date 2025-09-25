@@ -9,7 +9,6 @@ import FavoriteButton from '@/components/Products/FavoriteButton';
 import AddOrNavToCartButton from '../UI/AddOrNavToCartButton';
 import AddToCompareButton from './AddToCompareButton';
 import { useGetProductByIdQuery } from '@/lib/features/api/apiSlice';
-import { mapDetailsToSummary } from '@/lib/mappers';
 
 interface ProductCartProps {
   product: Product;
