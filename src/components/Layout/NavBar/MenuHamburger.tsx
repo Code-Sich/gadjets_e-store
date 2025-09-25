@@ -5,6 +5,7 @@ import ThemeSwitcher from '@/components/UI/ThemeSwitcher';
 // import FavouritesLink from '@/components/UI/NavBar/FavouritesLink';
 import CategoriesMenu from '@/components/UI/NavBar/CategoriesMenu';
 import dynamic from 'next/dynamic';
+import CompareLink from '@/components/UI/NavBar/CompareLink';
 // import { HydratedIcons } from './HydradetIcons';
 
 const HydratedIcons = dynamic(
@@ -30,27 +31,7 @@ const MenuHamburger: React.FC<Props> = ({ onClose }) => {
         direction="col"
       />
       <div>
-        <div
-          className="border-light-theme-border-color dark:border-dark-theme-border-color 
-        after:bg-light-theme-text-hover dark:after:bg-dark-theme-text
-        relative flex h-16 w-full items-center justify-center border-t
-        after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-bottom after:scale-x-0 after:transition-transform after:duration-200
-        hover:after:scale-x-100"
-        >
-          <ThemeSwitcher />
-        </div>
         <HydratedIcons onClose={onClose} />
-
-        {/* <div className="flex h-16 items-center justify-between">
-          <FavouritesLink
-            isBurger
-            onClose={onClose}
-          />
-          <ShoppingCartLink
-            fullWidth
-            onClose={onClose}
-          />
-        </div> */}
       </div>
     </div>
   );

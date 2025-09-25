@@ -3,11 +3,8 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
-import CompareSlider from '@/app/compare/CompareSlider';
 import { ProductType } from '@/types/CategoryType';
 import { CategoryName } from '@/types/CategoryName';
-import { mapProductTypeToProduct } from '@/lib/utils';
-import { Product } from '@/types/product';
 import SelectArrow from '@/components/UI/SelectArrow';
 import {
   clearCompare,
@@ -15,6 +12,7 @@ import {
 } from '@/lib/features/compare/compareSlice';
 import CategoryHeader from '@/components/UI/CategoryHeader';
 import ActionButton from '@/components/UI/ActionButton';
+import CompareList from './CompareList';
 
 const categoryLabels: Partial<Record<CategoryName, string>> = {
   [CategoryName.Phones]: 'Phones',
@@ -66,12 +64,12 @@ const ComparePage = () => {
 
   if (!mounted) return null;
 
-  const products: Product[] =
+  const productTypes =
     selectedCategory && itemsByCategory[selectedCategory] ?
-      itemsByCategory[selectedCategory].map(mapProductTypeToProduct)
+      itemsByCategory[selectedCategory]
     : [];
 
-  const hasProducts = products.length > 0;
+  const hasProducts = productTypes.length > 0;
   if (!hasProducts) {
     return (
       <div className=" mx-4 sm:mx-6 lg-max:mx-8 flex justify-center items-center flex-col py-20 dark:bg-dark-theme-bg">
@@ -86,80 +84,86 @@ const ComparePage = () => {
     );
   }
   return (
-    <div className="pt-6 px-4 sm:px-8">
+    <div className="pt-6 px-4 sm:px-8 ">
       <CategoryHeader
         categoryName={CategoryName.Compare}
-        total={products.length}
+        total={productTypes.length}
       />
 
       {hasProducts && (
         <>
           {/* Вибір категорії */}
-          <div className="relative w-34 sm:w-47 lg:w-44 mt-4">
-            <label className="block py-2 font-[700] text-[12px] text-light-theme-text-menu dark:text-text-gray">
-              Choose category
-            </label>
-            <select
-              value={selectedCategory}
-              onChange={(e) =>
-                setSelectedCategory(e.target.value as CategoryName)
-              }
-              className="w-full appearance-none bg-light-theme-bg-dark
+          <div className="flex justify-between ">
+            <div className="relative w-34 sm:w-47 lg:w-44 mt-4">
+              <label className="block py-2 font-[700] text-[12px] text-light-theme-text-menu dark:text-text-gray">
+                Choose category
+              </label>
+              <select
+                value={selectedCategory}
+                onChange={(e) =>
+                  setSelectedCategory(e.target.value as CategoryName)
+                }
+                className="w-full appearance-none bg-light-theme-bg-dark
                   dark:bg-dark-theme-btn-selected px-4 py-2 pr-10
                   font-[600] text-[14px] leading-[21px]
                   text-light-theme-text dark:text-text-light border
                   border-light-theme-border-active
                   focus:outline-none focus:ring-0 
                   dark:border-dark-theme-btn-selected cursor-pointer"
-            >
-              {availableCategories.map((category) => (
-                <option
-                  key={category}
-                  value={category}
-                >
-                  {categoryLabels[category] || category}
-                </option>
-              ))}
-            </select>
-            <div className="py-3">
-              <SelectArrow />
+              >
+                {availableCategories.map((category) => (
+                  <option
+                    key={category}
+                    value={category}
+                  >
+                    {categoryLabels[category] || category}
+                  </option>
+                ))}
+              </select>
+              <div className="py-3">
+                <SelectArrow />
+              </div>
+            </div>
+            <div className="flex gap-4 justify-center items-center pt-9">
+              <button
+                onClick={() => dispatch(clearCompare())}
+                className="p-1 flex justify-center items-center
+            bg-light-theme-btn-product-bg text-white
+            dark:bg-product-add-btn dark:text-text-light
+            text-sm leading-[21px]
+            rounded-[6px]
+            transition-transform duration-500
+            hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)]
+            hover:cursor-pointer
+            dark:hover:bg-dark-theme-btn-hover
+            hover:scale-110
+"
+              >
+                Clear all
+              </button>
+
+              <button
+                onClick={() => {
+                  dispatch(clearCompareByCategory(selectedCategory));
+                }}
+                className="p-1 flex justify-center items-center
+            bg-light-theme-btn-product-bg text-white
+            dark:bg-product-add-btn dark:text-text-light
+            text-sm leading-[21px]
+            rounded-[6px]
+            transition-transform duration-500
+            hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)]
+            hover:cursor-pointer
+            dark:hover:bg-dark-theme-btn-hover
+            hover:scale-110
+"
+              >
+                Clear category
+              </button>
             </div>
           </div>
-
           {/* Слайдер порівняння */}
-          <CompareSlider
-            key={selectedCategory}
-            title={
-              categoryLabels[selectedCategory as CategoryName] ??
-              selectedCategory
-            }
-            products={products}
-          />
-
-          {/* Кнопки очищення */}
-          <div className="flex gap-4 mt-6 mb-14 sm:mb-16 lg-max:mb-20">
-            <button
-              onClick={() => dispatch(clearCompare())}
-              className="hover:bg-light-theme-checkout-shoppingcart dark:bg-transparent dark:hover:bg-dark-theme-btn-hover
-                text-light-theme-text-menu hover:text-dark-theme-text hover:border-0 dark:text-dark-theme-border-hover 
-                h-15 w-50 flex justify-center items-center border border-light-theme-border-active dark:border-dark-theme-border-color
-                lg:text-[16px] leading-[21px] rounded-[8px] transition-transform duration-500 hover:cursor-pointer hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)] hover:scale-110"
-            >
-              Clear all comparisons
-            </button>
-
-            <button
-              onClick={() => {
-                dispatch(clearCompareByCategory(selectedCategory));
-              }}
-              className="text-light-theme-text-menu hover:text-dark-theme-text hover:bg-[#EB5757] 
-                dark:text-dark-theme-border-hover hover:border-0 h-15 w-50 flex justify-center items-center
-                border border-light-theme-border-active dark:border-dark-theme-border-color
-                lg:text-[16px] leading-[21px] rounded-[8px] transition-transform duration-500 hover:cursor-pointer hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)] hover:scale-110"
-            >
-              Clear comparisons in this category
-            </button>
-          </div>
+          <CompareList title={selectedCategory} />
         </>
       )}
     </div>

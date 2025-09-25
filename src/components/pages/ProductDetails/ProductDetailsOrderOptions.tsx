@@ -1,16 +1,20 @@
 'use client';
 
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
 import AddToCartButton from '@/components/Products/AddToCartButton';
 import FavoriteButton from '@/components/Products/FavoriteButton';
-import OptionGroup from '@/components/pages/ProductDetails/ProductDetailsOptionGroup';
 import { Product } from '@/types/product';
+import OptionGroup from './ProductDetailsOptionGroup';
+import Link from 'next/link';
 import { ProductType } from '@/types/CategoryType';
 import AddToCompareButton from '@/components/Products/AddToCompareButton';
 
 interface Props {
   product: Product;
+  productForCompare: ProductType;
   variants: ProductType[];
+
   namespaceId: string;
   colorsAvailable: string[];
   capacityAvailable: string[];
@@ -43,26 +47,28 @@ const colorMap: { [key: string]: string } = {
 
 const ProductDetailsOrderOptions: React.FC<Props> = ({
   product,
-  variants,
-  colorsAvailable,
+  productForCompare,
   capacityAvailable,
+  namespaceId,
+  colorsAvailable,
   priceDiscount,
   priceRegular,
-  namespaceId,
+  variants,
 }) => {
+  const router = useRouter();
+
   return (
     <div className="text-light-theme-text dark:text-dark-theme-text w-full py-8 px-4">
-      {/* Вибір кольору */}
       <div className="flex justify-between items-center mb-4">
         <p className="text-sm font-medium">Available colors</p>
         <span className="text-sm font-mono text-gray-500">
           ID: {namespaceId}
         </span>
       </div>
+
       <OptionGroup
         paramName="color"
         options={colorsAvailable}
-        // @ts-expect-error TS2740: Type mismatch Product и ProductType
         product={product}
         variants={variants}
       >
@@ -86,13 +92,11 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
 
       <hr className="border-gray-800 my-6" />
 
-      {/* Вибір пам'яті */}
       <p className="text-sm font-medium mb-3">Select capacity</p>
       <div className="grid grid-cols-4 gap-2 mb-6">
         <OptionGroup
           paramName="capacity"
           options={capacityAvailable}
-          // @ts-expect-error TS2740: Type mismatch Product и ProductType
           product={product}
           variants={variants}
         >
@@ -115,7 +119,6 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
 
       <hr className="border-gray-800 my-6" />
 
-      {/* Ціни */}
       <div className="flex items-center gap-3 mb-6">
         <span className="text-4xl font-bold">${priceDiscount}</span>
         <span className="text-2xl text-gray-500 line-through">
@@ -123,20 +126,15 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
         </span>
       </div>
 
-      {/* Кнопки */}
       <div className="flex items-center gap-2 mt-4">
-        <div className="flex-grow w-full flex flex-row gap-10">
+        <div className="flex-grow w-full">
           <AddToCartButton product={product} />
         </div>
-
-        <div className="flex justify-end items-end opacity-100 group-hover:opacity-100 transition-opacity duration-500 cursor-pointer">
-          <AddToCompareButton
-            // @ts-expect-error TS2740: Type mismatch Product и ProductType
-            product={product}
-          />
-        </div>
-        <div className="pl-4">
+        <div className="pr-4">
           <FavoriteButton product={product} />
+        </div>
+        <div className="pr-4">
+          <AddToCompareButton product={productForCompare} />
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
-import { Category, Product } from '@/types/product';
+import { Product } from '@/types/product';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
@@ -8,28 +8,19 @@ import FavoriteButton from '@/components/Products/FavoriteButton';
 import AddToCartButton from '@/components/Products/AddToCartButton';
 
 import { toast } from 'sonner';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
-import CloseComponent from '@/components/UI/ShoppingCartIcons/CloseComponent';
-import {
-  removeFromCompareByKey,
-  toggleCompare,
-} from '@/lib/features/compare/compareSlice';
-import { CategoryName } from '@/types/CategoryName';
-import AddToCompareButton from './AddToCompareButton';
 
 interface ProductCartProps {
   product: Product;
   index?: number;
   disableOnce?: boolean;
-  isCompare?: boolean;
 }
 
 const ProductCart = ({
   product,
   index = 0,
   disableOnce = false,
-  isCompare = false,
 }: ProductCartProps) => {
   const [isClient, setIsClient] = useState(false);
   const imgSrc = `/${product.image}`;
@@ -40,56 +31,10 @@ const ProductCart = ({
     ),
   );
 
-  const dispatch = useDispatch();
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
-  useEffect(() => setIsClient(true), []);
-
-  const renderSpecs = (
-    specs: { label: string; value: string | string[] | number | Category }[],
-  ) =>
-    specs.map((spec) => (
-      <div
-        key={spec.label}
-        className="flex justify-between items-center"
-      >
-        <span className="text-light-theme-text-menu dark:text-text-gray">
-          {(
-            product.category === CategoryName.Accessories &&
-            spec.label === 'Screen'
-          ) ?
-            'Display size'
-          : spec.label}
-        </span>
-        <span className="text-light-theme-text dark:text-text-light font-bold text-[12px] text-right">
-          {Array.isArray(spec.value) ? spec.value.join(', ') : spec.value}
-        </span>
-      </div>
-    ));
-  const compareSpecs =
-    isCompare ?
-      [
-        { label: 'Screen', value: product.screen ?? '—' },
-        { label: 'Resolution', value: product.resolution ?? '—' },
-        { label: 'Processor', value: product.processor ?? '—' },
-        { label: 'RAM', value: product.ram ?? '—' },
-        { label: 'Capacity', value: product.capacity ?? '—' },
-        { label: 'Camera', value: product.camera ?? '—' },
-        { label: 'Zoom', value: product.zoom ?? '—' },
-        { label: 'Cell', value: product.cell ?? '—' },
-      ]
-    : [
-        { label: 'Screen', value: product.screen ?? '—' },
-        { label: 'Capacity', value: product.capacity ?? '—' },
-        { label: 'RAM', value: product.ram ?? '—' },
-      ];
-  const existsInCompare = useSelector((state: RootState) =>
-    state.persisted.compare.items.some(
-      (i) =>
-        i.id === product.id &&
-        i.color === product.color &&
-        i.capacity === product.capacity,
-    ),
-  );
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -101,54 +46,20 @@ const ProductCart = ({
       }}
       viewport={{ once: !disableOnce, amount: 0.3 }}
       className="
-        border border-light-theme-border-color group
+        border border-light-theme-border-color
         rounded-2xl
         dark:bg-item-bg dark:border-dark-theme-border-color
         transition-shadow duration-700
         hover:shadow-[0_3px_13px_0_rgba(23,32,49,0.4)]
       "
     >
-      {/**
-       * TODO in future check and try to fix, maybe delete from ProductCart
-       */}
-      {/* {!isCompare && (
-        <div className="relative ">
-          <div
-            className="absolute top-0 right-0 cursor-pointer z-10 hover:scale-[1.2]
-          opacity-0 group-hover:opacity-100 transition-all duration-500"
-          >
-            <AddToCompareButton
-              // @ts-expect-error TS2740: Type mismatch Product & ProductType
-              product={product}
-              isCart={true}
-            />
-          </div>
-        </div>
-      )} */}
-      {isCompare && (
-        <div className="relative">
-          <button
-            onClick={() => {
-              // @ts-expect-error TS2345: Type mismatch Product & ProductType
-              dispatch(toggleCompare(product));
-
-              if (existsInCompare) {
-                toast(`${product.name} removed from compare`);
-              } else {
-                toast(`${product.name} added to compare`);
-              }
-            }}
-            className="absolute top-3 right-3 cursor-pointer z-10 transition-transform duration-300 hover:scale-[1.4]"
-          >
-            <CloseComponent />
-          </button>
-        </div>
-      )}
-
       <div className="p-8">
         <Link
           href={`/products/${product.itemId}`}
-          className="relative flex justify-center h-[130px] sm:h-[196px]"
+          className="
+            relative flex justify-center
+            h-[130px] sm:h-[196px]
+          "
         >
           <Image
             src={imgSrc}
@@ -160,7 +71,7 @@ const ProductCart = ({
           />
         </Link>
 
-        <h3 className="h-[42px] font-semibold text-[14px] leading-[21px] text-light-theme-text dark:text-text-light pt-[24px]">
+        <h3 className="h-[42px] font-semibold text-[14px] leading-[21px] text-light-theme-text dark:text-text-light pt-[24px] ">
           <Link
             href={`/products/${product.itemId}`}
             className="hover:underline hover:text-light-theme-btn-product-bg dark:hover:text-dark-theme-btn-hover"
@@ -182,23 +93,46 @@ const ProductCart = ({
         </div>
 
         <div className="space-y-2 text-sm text-gray-400">
-          {renderSpecs(compareSpecs)}
+          <div className="flex justify-between items-center">
+            <span className="text-light-theme-text-menu dark:text-text-gray">
+              Screen
+            </span>
+            <span className="text-light-theme-text dark:text-text-light font-bold text-[12px]">
+              {product.screen}
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-light-theme-text-menu dark:text-text-gray">
+              Capacity
+            </span>
+            <span className="text-light-theme-text dark:text-text-light font-bold text-[12px]">
+              {product.capacity}
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-light-theme-text-menu dark:text-text-gray">
+              RAM
+            </span>
+            <span className="text-light-theme-text dark:text-text-light font-bold text-[12px]">
+              {product.ram}
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-2 mt-4">
           {isClient && isInCart ?
             <Link
-              href={`/${CategoryName.Cart}`}
+              href="/cart"
               className="
                 h-[35px] w-[80%] flex justify-center items-center
-                bg-white text-[#333] border border-light-theme-border-color hover:border-light-theme-border-active
-                dark:bg-gray-700 dark:text-text-light dark:border-none
+              bg-white text-[#333] border border-light-theme-border-color hover:border-light-theme-border-active
+              dark:bg-gray-700 dark:text-text-light dark:border-none
                 text-sm leading-[21px]
                 rounded-[8px]
                 transition-transform duration-500
                 hover:shadow-[0_0_13px_0_rgba(23,32,49,0.4)]
                 hover:cursor-pointer
-                dark:hover:bg-dark-theme-border-hover
+              dark:hover:bg-dark-theme-border-hover
                 hover:scale-105
               "
             >

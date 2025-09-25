@@ -28,7 +28,7 @@ const compareSlice = createSlice({
     removeFromCompareByKey: (
       state,
       action: PayloadAction<{
-        id: string | number;
+        id: number | string;
         color: string;
         capacity: string;
       }>,

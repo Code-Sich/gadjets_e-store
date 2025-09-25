@@ -1,11 +1,13 @@
 'use client';
 
+import { usePathname, useRouter } from 'next/navigation';
+import { Product } from '@/types/product';
 import { ProductType } from '@/types/CategoryType';
 
 interface OptionGroupProps {
   paramName: 'color' | 'capacity';
   options: string[];
-  product: ProductType;
+  product: Product;
   variants: ProductType[];
   children: (
     option: string,
@@ -21,6 +23,9 @@ export default function OptionGroup({
   variants,
   children,
 }: OptionGroupProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+
   const selectedColor = product.color;
   const selectedCapacity = product.capacity;
 

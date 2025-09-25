@@ -26,12 +26,12 @@ const CategoryHeader: React.FC<Props> = ({
           {isFavourites ?
             <CategoryHeading
               categoryName={categoryName}
-              total={total!}
+              total={total ?? 0}
               isFavourites
             />
           : <CategoryHeading
               categoryName={categoryName}
-              total={total!}
+              total={total ?? 0}
             />
           }
         </>

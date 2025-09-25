@@ -54,6 +54,7 @@ const ProductDetails = ({
     (spec): spec is { label: string; value: string } =>
       spec.value !== undefined,
   );
+
   return (
     <div className="flex flex-col sm:flex-row sm:flex-wrap dark:bg-dark-theme-bg ">
       <ProductDetailsHeroSectionHeader
@@ -69,7 +70,8 @@ const ProductDetails = ({
       </div>
       <div className="w-full sm:w-1/2 sm:px-4">
         <ProductDetailsOrderOptions
-          product={product}
+          product={productSummary}
+          productForCompare={product}
           namespaceId={product.namespaceId}
           colorsAvailable={product.colorsAvailable}
           capacityAvailable={product.capacityAvailable}

@@ -13,6 +13,7 @@ export type DescriptionItem = {
 
 export type ProductType = {
   id: string;
+  itemId: string;
   category: CategoryName;
   namespaceId: string;
   name: string;
@@ -31,7 +32,6 @@ export type ProductType = {
   camera?: string;
   zoom?: string;
   cell: string[];
-  image?: string;
 };
 
 export type ProductData = {
