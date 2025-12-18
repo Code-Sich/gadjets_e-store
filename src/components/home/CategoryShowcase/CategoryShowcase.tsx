@@ -21,7 +21,6 @@ const containerVariants = {
 
 const CategoryShowcase: React.FC<Props> = ({ categories }) => {
   // TODO remove comments
-  // console.log(categories);
   // const { data: categories, isLoading, isError } = useGetCategoriesQuery();
 
   // if (isLoading) {

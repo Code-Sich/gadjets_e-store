@@ -2,12 +2,17 @@ import React from 'react';
 
 type Props = {
   className?: string;
+  isCompare?: boolean;
+  isCategory?: boolean;
 };
 
-const SelectArrow: React.FC<Props> = ({ className }) => {
+const SelectArrow: React.FC<Props> = ({ className, isCategory, isCompare }) => {
   return (
     <svg
-      className={`absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600 dark:text-text-light pointer-events-none ${className}`}
+      className={`absolute 
+        ${isCategory ? 'right-2 top-1/2' : ''} 
+        ${isCompare ? 'right-2 bottom-0' : ''} 
+        -translate-y-1/2 w-5 h-5 text-gray-600 dark:text-text-light pointer-events-none ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 20 20"
       fill="currentColor"

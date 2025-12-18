@@ -2,7 +2,7 @@ import { CategoryName } from './CategoryName';
 
 export const VALID_CATEGORIES = Object.values(CategoryName).slice(1, 4);
 
-type Category = (typeof VALID_CATEGORIES)[number];
+export type Category = (typeof VALID_CATEGORIES)[number];
 
 export interface Product {
   id: number;

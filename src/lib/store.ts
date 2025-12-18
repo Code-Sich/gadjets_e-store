@@ -4,6 +4,7 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { apiSlice } from '@/lib/features/api/apiSlice';
 import favouritesReducer from '@/lib/features/favourites/favouritesSlice';
 import cartReducer from '@/lib/features/cart/cartSlice';
+import compareReducer from '@/lib/features/compare/compareSlice';
 
 import { persistReducer, persistStore } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
@@ -12,12 +13,13 @@ import { CategoryName } from '@/types/CategoryName';
 const persistedReducers = combineReducers({
   favourites: favouritesReducer,
   cart: cartReducer,
+  compare: compareReducer,
 });
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: [CategoryName.Favourites, CategoryName.Cart],
+  whitelist: [CategoryName.Favourites, CategoryName.Cart, CategoryName.Compare],
 };
 
 const persistedReducer = persistReducer(persistConfig, persistedReducers);

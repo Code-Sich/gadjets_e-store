@@ -1,4 +1,3 @@
-import { CategoryName } from '@/types/CategoryName';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 

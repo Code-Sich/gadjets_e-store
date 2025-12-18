@@ -1,16 +1,16 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-
 import FavoriteButton from '@/components/Products/FavoriteButton';
 import { Product } from '@/types/product';
 import OptionGroup from './ProductDetailsOptionGroup';
 import Link from 'next/link';
 import { ProductType } from '@/types/CategoryType';
+import AddToCompareButton from '@/components/Products/AddToCompareButton';
 import AddOrNavToCartButton from '@/components/UI/AddOrNavToCartButton';
 
 interface Props {
   product: Product;
+  productForCompare: ProductType;
   variants: ProductType[];
 
   namespaceId: string;
@@ -45,6 +45,7 @@ const colorMap: { [key: string]: string } = {
 
 const ProductDetailsOrderOptions: React.FC<Props> = ({
   product,
+  productForCompare,
   capacityAvailable,
   namespaceId,
   colorsAvailable,
@@ -52,8 +53,6 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
   priceRegular,
   variants,
 }) => {
-  const router = useRouter();
-
   return (
     <div className="text-light-theme-text dark:text-dark-theme-text w-full py-8 px-4">
       <div className="flex justify-between items-center mb-4">
@@ -126,6 +125,9 @@ const ProductDetailsOrderOptions: React.FC<Props> = ({
       <div className="flex items-center gap-2 mt-4">
         <div className="flex-grow w-full">
           <AddOrNavToCartButton product={product} />
+        </div>
+        <div className="pr-4">
+          <AddToCompareButton product={productForCompare} />
         </div>
         <div className="pr-4">
           <FavoriteButton product={product} />

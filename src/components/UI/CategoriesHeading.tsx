@@ -24,12 +24,14 @@ const CategoryHeading: React.FC<CatalogProps> = ({
           `Mobile ${categoryName.toLowerCase()}`
         : formattedCategory}
       </h2>
-      <p
-        className="font-[600] text-[14px] leading-[21px]
+      <>
+        <p
+          className="font-[600] text-[14px] leading-[21px]
         text-light-theme-text-menu dark:text-text-gray"
-      >
-        {total} {!isFavourites ? 'models' : 'items'}
-      </p>
+        >
+          {total} {!isFavourites ? 'models' : 'items'}
+        </p>
+      </>
     </div>
   );
 };

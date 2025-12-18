@@ -42,7 +42,7 @@ const Favourites: React.FC = () => {
 
   return (
     <>
-      <div className="pt-6 px-4 sm:px-8">
+      <div className="pt-6 ">
         <CategoryHeader
           categoryName={CategoryName.Favourites}
           total={detailedFavouritesItems.length}

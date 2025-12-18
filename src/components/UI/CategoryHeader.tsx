@@ -9,11 +9,12 @@ type Props = {
   isFavourites?: true;
 
   categoryName: CategoryName;
-  total: number;
+  total?: number;
 };
 const CategoryHeader: React.FC<Props> = ({
   isCart,
   isFavourites,
+
   categoryName,
   total,
 }) => {
@@ -25,12 +26,12 @@ const CategoryHeader: React.FC<Props> = ({
           {isFavourites ?
             <CategoryHeading
               categoryName={categoryName}
-              total={total}
+              total={total ?? 0}
               isFavourites
             />
           : <CategoryHeading
               categoryName={categoryName}
-              total={total}
+              total={total ?? 0}
             />
           }
         </>

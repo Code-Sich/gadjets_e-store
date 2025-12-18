@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Product } from '@/types/product';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -7,6 +7,8 @@ import { motion } from 'framer-motion';
 import FavoriteButton from '@/components/Products/FavoriteButton';
 
 import AddOrNavToCartButton from '../UI/AddOrNavToCartButton';
+import AddToCompareButton from './AddToCompareButton';
+import { useGetProductByIdQuery } from '@/lib/features/api/apiSlice';
 
 interface ProductCartProps {
   product: Product;
@@ -21,6 +23,8 @@ const ProductCart = ({
 }: ProductCartProps) => {
   const imgSrc = `/${product.image}`;
 
+  const { data: productDetails } = useGetProductByIdQuery(product.itemId);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -31,7 +35,7 @@ const ProductCart = ({
         delay: index < 4 ? index * 0.15 : 0,
       }}
       viewport={{ once: !disableOnce, amount: 0.1 }}
-      className="
+      className="group
         border border-light-theme-border-color
         rounded-2xl
         dark:bg-item-bg dark:border-dark-theme-border-color
@@ -39,7 +43,15 @@ const ProductCart = ({
         hover:shadow-[0_3px_13px_0_rgba(23,32,49,0.4)]
       "
     >
-      <div className="p-8">
+      <div className="p-8 relative">
+        {productDetails && (
+          <div className="flex justify-end absolute top-2 right-4 opacity-0 group-hover:opacity-100 transition-all duration-400 ">
+            <AddToCompareButton
+              product={productDetails}
+              isCart
+            />
+          </div>
+        )}
         <Link
           href={`/products/${product.itemId}`}
           className="
